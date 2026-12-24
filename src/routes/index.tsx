@@ -1,23 +1,86 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArrowRight, Check, CheckCheck, Copy, FileText, Heart, Lightbulb, LockKeyhole, MessageCircle, ShoppingBag, Sparkles, Store, Video, WandSparkles } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { defaultFields, restoreFields, sampleContent, type Fields } from "@/lib/content";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "Legenda Pronta — Sua próxima ideia começa aqui" },
+    { name: "description", content: "Prepare sua loja e seu próximo post em um só lugar. Um exemplo simples de conteúdo, sem conexões externas." },
+    { property: "og:title", content: "Legenda Pronta" },
+    { property: "og:description", content: "Menos tempo pensando. Mais tempo criando." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function Choice({ label, value, options, onChange }: { label: string; value: string; options: { value: string; label: string; icon: ReactNode }[]; onChange: (value: string) => void }) {
+  return <fieldset className="choice-field"><legend>{label}</legend><RadioGroup aria-label={label} value={value} onValueChange={onChange} className={`choice-grid choices-${options.length}`}>
+    {options.map(option => <label key={option.value} className={`choice ${value === option.value ? "selected" : ""}`}>
+      <RadioGroupItem value={option.value} className="sr-only" />{option.icon}<span>{option.label}</span>
+    </label>)}
+  </RadioGroup></fieldset>;
+}
+
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const [fields, setFields] = useState<Fields>(defaultFields);
+  const [ready, setReady] = useState(false);
+  const [storageOk, setStorageOk] = useState(true);
+  const [generated, setGenerated] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  useEffect(() => {
+    try { setFields(restoreFields(localStorage.getItem("legenda-pronta:fields"))); } catch { setStorageOk(false); }
+    setReady(true);
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    try { localStorage.setItem("legenda-pronta:fields", JSON.stringify(fields)); } catch { setStorageOk(false); }
+  }, [fields, ready]);
+  const update = (key: keyof Fields, value: string) => setFields(previous => ({ ...previous, [key]: value }));
+  async function copy() {
+    try { await navigator.clipboard.writeText(sampleContent); setCopied(true); setCopyError(false); }
+    catch { setCopyError(true); }
+  }
+  return <div className="app-shell">
+    <header className="site-header"><div className="header-inner">
+      <a href="#" className="brand" aria-label="Legenda Pronta, início"><span className="brand-icon"><MessageCircle size={21} strokeWidth={2.3} /></span><span>legenda<span className="text-primary">pronta</span><span className="brand-dot">.</span></span></a>
+      <span className="header-note"><span className="status-dot" />Seu conteúdo, sem complicação</span>
+    </div></header>
+    <main className="main-container">
+      <section className="intro"><div className="eyebrow"><Sparkles size={14} /> UM EMPURRÃOZINHO PARA SUA CRIATIVIDADE</div>
+        <h1>Seu próximo post.<br /><span className="text-primary">Pronto para acontecer.</span></h1>
+        <p>Conte um pouco sobre sua loja e o que você quer divulgar.<br className="desktop-break" /> A gente dá o primeiro passo. Você coloca a sua personalidade.</p>
+      </section>
+      <form onSubmit={event => { event.preventDefault(); setGenerated(true); setCopied(false); setCopyError(false); }}>
+        <div className="workspace">
+          <section className="form-card" aria-labelledby="store-title">
+            <div className="card-heading"><span className="section-icon"><Store size={22} /></span><div><div className="step-label">PASSO 01</div><h2 id="store-title">Minha loja</h2></div><span className="step-number">01</span></div>
+            <p className="card-description">Uma boa legenda começa com a sua essência.</p>
+            <div className="field"><label htmlFor="niche">Qual é o seu nicho?</label><Input id="niche" placeholder="Ex.: moda feminina, confeitaria, beleza" value={fields.niche} onChange={event => update("niche", event.target.value)} /></div>
+            <div className="field"><label htmlFor="audience">Para quem você vende?</label><Input id="audience" placeholder="Ex.: mulheres que amam se vestir bem" value={fields.audience} onChange={event => update("audience", event.target.value)} /></div>
+            <Choice label="Tom de voz" value={fields.tone} onChange={value => update("tone", value)} options={[{ value: "direto", label: "Direto", icon: <MessageCircle size={16} /> }, { value: "acolhedor", label: "Acolhedor", icon: <Heart size={16} /> }, { value: "descontraído", label: "Descontraído", icon: <Sparkles size={16} /> }]} />
+            <Choice label="Qual é o objetivo?" value={fields.goal} onChange={value => update("goal", value)} options={[{ value: "vender", label: "Vender", icon: <ShoppingBag size={16} /> }, { value: "engajar", label: "Engajar", icon: <Heart size={16} /> }]} />
+            <div className="save-note" role="status">{storageOk ? <><CheckCheck size={15} />{ready ? "Suas preferências ficam salvas neste navegador." : "Preparando suas preferências…"}</> : <><LockKeyhole size={15} />Não foi possível salvar. Você ainda pode usar a página.</>}</div>
+          </section>
+          <section className="form-card post-card" aria-labelledby="post-title">
+            <div className="card-heading"><span className="section-icon"><FileText size={22} /></span><div><div className="step-label">PASSO 02</div><h2 id="post-title">Novo post</h2></div><span className="step-number">02</span></div>
+            <p className="card-description">Agora, vamos dar destaque ao que você vende.</p>
+            <div className="field"><label htmlFor="product">Nome do produto</label><Input id="product" placeholder="Ex.: vestido midi floral" value={fields.product} onChange={event => update("product", event.target.value)} /></div>
+            <div className="field"><label htmlFor="price">Preço <span className="optional">(opcional)</span></label><div className="price-input"><span>R$</span><Input id="price" inputMode="decimal" placeholder="0,00" value={fields.price} onChange={event => update("price", event.target.value)} /></div></div>
+            <Choice label="Formato do conteúdo" value={fields.format} onChange={value => update("format", value)} options={[{ value: "legenda", label: "Legenda", icon: <MessageCircle size={17} /> }, { value: "reels", label: "Roteiro de Reels", icon: <Video size={17} /> }]} />
+            <div className="tip"><Lightbulb size={19} /><p><strong>Uma dica rápida</strong>Quanto mais específico o produto, mais fácil imaginar um post que combina com ele.</p></div>
+            <button type="submit" className="generate-button" disabled={!ready}><WandSparkles size={19} />Gerar conteúdo<ArrowRight size={18} /></button>
+            <p className="demo-note">Modo demonstração · resultado fixo de exemplo</p>
+          </section>
+        </div>
+      </form>
+      {generated ? <section className="result-panel" aria-labelledby="result-title" aria-live="polite"><div className="result-heading"><div><span className="step-label">UM PONTO DE PARTIDA</span><h2 id="result-title">Seu conteúdo de exemplo</h2></div><button type="button" className="copy-button" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? "Copiado!" : "Copiar conteúdo"}</button></div><p className="result-disclaimer">Este é um exemplo fixo de legenda, independente dos campos e do formato escolhido.</p><div className="sample-content">{sampleContent}</div>{copyError && <p role="alert">Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.</p>}</section> : <div className="empty-result"><span className="empty-icon"><Sparkles size={23} /></span><div><h3>Um espaço para a sua próxima boa ideia.</h3><p>Preencha os campos e clique em “Gerar conteúdo” para ver um exemplo.</p></div><span className="empty-decoration"><Sparkles size={33} strokeWidth={1} /></span></div>}
+      <div className="privacy-note"><LockKeyhole size={13} />Só neste navegador. Sem cadastros, sem conexões externas.</div>
+    </main>
+    <footer className="site-footer"><span>Feito para quem faz o próprio negócio acontecer.</span><span>Legenda Pronta <span className="footer-spark">✦</span> Menos bloqueio, mais conteúdo.</span></footer>
+  </div>;
 }
