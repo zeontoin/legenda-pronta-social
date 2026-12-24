@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Check, CheckCheck, Copy, FileText, Heart, Lightbulb, LockKeyhole, MessageCircle, ShoppingBag, Sparkles, Store, Video, WandSparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { defaultFields, restoreFields, sampleContent, type Fields } from "@/lib/content";
+import { defaultFields, restoreFields, getSampleResult, getFullSampleContent, type Fields } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -29,8 +29,8 @@ function Index() {
   const [fields, setFields] = useState<Fields>(defaultFields);
   const [ready, setReady] = useState(false);
   const [storageOk, setStorageOk] = useState(true);
-  const [generated, setGenerated] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [generated, setGenerated] = useState<string | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState(false);
   useEffect(() => {
     try { setFields(restoreFields(localStorage.getItem("legenda-pronta:fields"))); } catch { setStorageOk(false); }
@@ -41,9 +41,10 @@ function Index() {
     try { localStorage.setItem("legenda-pronta:fields", JSON.stringify(fields)); } catch { setStorageOk(false); }
   }, [fields, ready]);
   const update = (key: keyof Fields, value: string) => setFields(previous => ({ ...previous, [key]: value }));
-  async function copy() {
-    try { await navigator.clipboard.writeText(sampleContent); setCopied(true); setCopyError(false); }
-    catch { setCopyError(true); }
+  const result = generated === null ? null : getSampleResult(generated);
+  async function copy(target: string, text: string) {
+    try { await navigator.clipboard.writeText(text); setCopied(target); setCopyError(false); }
+    catch { setCopied(null); setCopyError(true); }
   }
   return <div className="app-shell">
     <header className="site-header"><div className="header-inner">
@@ -55,7 +56,7 @@ function Index() {
         <h1>Seu próximo post.<br /><span className="text-primary">Pronto para acontecer.</span></h1>
         <p>Conte um pouco sobre sua loja e o que você quer divulgar.<br className="desktop-break" /> A gente dá o primeiro passo. Você coloca a sua personalidade.</p>
       </section>
-      <form onSubmit={event => { event.preventDefault(); setGenerated(true); setCopied(false); setCopyError(false); }}>
+      <form onSubmit={event => { event.preventDefault(); setGenerated(fields.format); setCopied(null); setCopyError(false); }}>
         <div className="workspace">
           <section className="form-card" aria-labelledby="store-title">
             <div className="card-heading"><span className="section-icon"><Store size={22} /></span><div><div className="step-label">PASSO 01</div><h2 id="store-title">Minha loja</h2></div><span className="step-number">01</span></div>
@@ -78,7 +79,23 @@ function Index() {
           </section>
         </div>
       </form>
-      {generated ? <section className="result-panel" aria-labelledby="result-title" aria-live="polite"><div className="result-heading"><div><span className="step-label">UM PONTO DE PARTIDA</span><h2 id="result-title">Seu conteúdo de exemplo</h2></div><button type="button" className="copy-button" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? "Copiado!" : "Copiar conteúdo"}</button></div><p className="result-disclaimer">Este é um exemplo fixo de legenda, independente dos campos e do formato escolhido.</p><div className="sample-content">{sampleContent}</div>{copyError && <p role="alert">Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.</p>}</section> : <div className="empty-result"><span className="empty-icon"><Sparkles size={23} /></span><div><h3>Um espaço para a sua próxima boa ideia.</h3><p>Preencha os campos e clique em “Gerar conteúdo” para ver um exemplo.</p></div><span className="empty-decoration"><Sparkles size={33} strokeWidth={1} /></span></div>}
+      {result ? <section className="result-panel" aria-labelledby="result-title" aria-live="polite">
+        <div className="result-heading"><div><span className="step-label">SEU CONTEÚDO DE EXEMPLO</span><h2 id="result-title">{result.title}</h2></div><span className="result-format">Formato: {result.format}</span></div>
+        <p className="result-disclaimer">Exemplo fixo para o formato escolhido. Os dados da sua loja e do produto não alteram este conteúdo.</p>
+        <div className="result-cards">
+          <article className="result-card hook-card"><h3><Sparkles size={17} />Gancho</h3><p>{result.hook}</p></article>
+          <ol className="result-blocks">{result.blocks.map((block, index) => <li key={block.title} className="result-card"><h3><span className="block-number">{String(index + 1).padStart(2, "0")}</span>{block.title}</h3><p>{block.text}</p>{block.visual && <div className="visual-direction"><h4><Video size={15} />Direção visual</h4><p>{block.visual}</p></div>}</li>)}</ol>
+          {result.format === "Roteiro de Reels" && <article className="result-card"><h3>Legenda</h3><p>{result.caption}</p></article>}
+          <div className="result-details"><article className="result-card"><h3>Chamada para ação</h3><p>{result.cta}</p></article><article className="result-card hashtag-card"><h3>Hashtags</h3><p>{result.hashtags}</p></article></div>
+        </div>
+        <div className="copy-actions">{[
+          { target: "all", label: "Copiar tudo", text: getFullSampleContent(generated ?? "legenda") },
+          { target: "caption", label: "Copiar a legenda", text: result.caption },
+          { target: "hashtags", label: "Copiar as hashtags", text: result.hashtags },
+        ].map(action => <button key={action.target} type="button" className="copy-button" aria-label={action.label} onClick={() => copy(action.target, action.text)}>{copied === action.target ? <Check size={16} /> : <Copy size={16} />}{action.label}</button>)}</div>
+        {copied && <p className="copy-feedback" role="status">{copied === "all" ? "Conteúdo completo copiado!" : copied === "caption" ? "Legenda copiada!" : "Hashtags copiadas!"}</p>}
+        {copyError && <p className="copy-feedback" role="alert">Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.</p>}
+      </section> : <div className="empty-result"><span className="empty-icon"><Sparkles size={23} /></span><div><h3>Um espaço para a sua próxima boa ideia.</h3><p>Preencha os campos e clique em “Gerar conteúdo” para ver um exemplo.</p></div><span className="empty-decoration"><Sparkles size={33} strokeWidth={1} /></span></div>}
       <div className="privacy-note"><LockKeyhole size={13} />Só neste navegador. Sem cadastros, sem conexões externas.</div>
     </main>
     <footer className="site-footer"><span>Feito para quem faz o próprio negócio acontecer.</span><span>Legenda Pronta <span className="footer-spark">✦</span> Menos bloqueio, mais conteúdo.</span></footer>
