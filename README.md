@@ -38,3 +38,20 @@ Cadastre dois segredos no projeto (os valores não ficam no repositório):
 - `N8N_API_KEY`: chave usada no cabeçalho `X-API-KEY`.
 
 Feito com [Lovable](https://lovable.dev) e [n8n](https://n8n.io).
+## Histórico
+
+Cada geração é gravada em uma planilha do Google Sheets (nó "Adicionar linha à planilha", depois do Agente de IA) com data, tema, formato, nicho, público, tom, objetivo e resposta.
+
+## Imagens do funcionamento
+
+### Fluxo no n8n
+![Fluxo no n8n](1-fluxo-n8n.jpg)
+
+### Execução com sucesso
+![Execução com sucesso](2-execucao-com-sucesso.jpg)
+
+### Resposta no aplicativo
+![Resposta no aplicativo](3-resposta-no-app.jpg)
+
+### Histórico na planilha
+![Histórico na planilha](4-historico-na-planilha.jpg)
