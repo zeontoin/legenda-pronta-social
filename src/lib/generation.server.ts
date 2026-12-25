@@ -1,9 +1,16 @@
 import { readOutput, type GenerationInput, type GenerationResult } from "./generation";
 
-export async function requestContent(input: GenerationInput, key: string | undefined): Promise<GenerationResult> {
+export async function requestContent(input: GenerationInput, url: string | undefined, key: string | undefined): Promise<GenerationResult> {
+  if (!url) return { output: null, error: "O endereço do webhook ainda não está configurado. Salve N8N_WEBHOOK_URL nos segredos do projeto." };
   if (!key) return { output: null, error: "A chave do n8n ainda não está configurada. Salve N8N_API_KEY nos segredos do projeto." };
+  let target: URL;
+  try { target = new URL(url); }
+  catch { return { output: null, error: "O endereço salvo em N8N_WEBHOOK_URL não é válido. Confira o valor do segredo." }; }
+  if (target.protocol !== "https:" && target.protocol !== "http:") {
+    return { output: null, error: "O endereço salvo em N8N_WEBHOOK_URL precisa começar com https://." };
+  }
   try {
-    const response = await fetch("https://joseantonio.app.n8n.cloud/webhook/gerar-conteudo", {
+    const response = await fetch(target, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-API-KEY": key },
       body: JSON.stringify(input),
