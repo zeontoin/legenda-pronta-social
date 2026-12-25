@@ -268,3 +268,17 @@ h2 { font-size: 21px; font-weight: 700; letter-spacing: -.6px; margin-top: 3px; 
   .copy-actions { flex-direction: column; }
   .copy-button { justify-content: center; }
 }
+
+.markdown-content { margin-top: 22px; font-size: 14px; line-height: 1.85; overflow-wrap: anywhere; }
+.markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4 { margin: 22px 0 10px; letter-spacing: -.3px; font-weight: 700; line-height: 1.4; }
+.markdown-content h1 { font-size: 25px; } .markdown-content h2 { font-size: 21px; } .markdown-content h3 { font-size: 17px; }
+.markdown-content p { margin: 10px 0; } .markdown-content ul, .markdown-content ol { padding-left: 24px; margin: 12px 0; }
+.markdown-content ul { list-style: disc; } .markdown-content ol { list-style: decimal; }
+.markdown-content blockquote { border-left: 3px solid var(--primary); background: var(--accent); padding: 10px 18px; margin: 16px 0; }
+.markdown-content a { color: var(--primary); text-decoration: underline; }
+.markdown-content pre { overflow-x: auto; background: var(--background); padding: 16px; border-radius: 8px; }
+.markdown-content code { background: var(--accent); border-radius: 4px; padding: 2px 4px; }
+.markdown-content table { display: block; overflow-x: auto; border-collapse: collapse; max-width: 100%; }
+.markdown-content th, .markdown-content td { border: 1px solid var(--border); padding: 8px 12px; }
+.markdown-content hr { border-top: 1px solid var(--border); margin: 20px 0; }
+.generation-error p { margin: 12px 0; color: var(--destructive); font-size: 13px; }

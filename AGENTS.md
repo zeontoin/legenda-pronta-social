@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
-- Keep this app as a single TanStack Start page with browser-local form persistence and static sample output; the owner explicitly requires no external services.
+- Keep this app as a single TanStack Start page with browser-local form persistence; generate content through a server function calling the owner’s n8n webhook with the server-only N8N_API_KEY secret, because the owner replaced static samples with this integration.
