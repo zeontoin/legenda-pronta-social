@@ -1,26 +1,40 @@
-# Legenda Pronta Social
+# Legenda Pronta
 
-ês do Brasil chamado Legenda Pronta, com uma página e duas áreas. Na primeira, Minha loja: nicho, público, tom de voz, com as opções direto, acolhedor e descontraído, e objetivo, com vender ou engajar. Na segunda, Novo post: nome do produto, preço e formato, com legenda ou roteiro de Reels, e um botão Gerar conteúdo. Fundo claro, azul e branco. Salve os campos no navegador. Não conecte nada externo, e o botão mostra um resultado fixo de exemplo.
+Aplicativo que cria legendas e roteiros de Reels para Instagram. Feito para afiliados e pequenos negócios que precisam divulgar produtos e têm pouco tempo para escrever.
 
-This project was built with [Lovable](https://lovable.dev).
+**Aplicativo publicado:** https://legenda-pronta-social.lovable.app
 
-**Live app**: https://legenda-pronta-social.lovable.app
+## Como funciona
 
-## Build with Lovable
+1. **Gatilho:** a pessoa preenche o formulário e clica em "Gerar conteúdo".
+2. O servidor do app envia os dados por POST a um Webhook do n8n, protegido por chave no cabeçalho `X-API-KEY`.
+3. No n8n: Webhook → Editar campos → Agente de IA (Google Gemini 3 Flash Preview) → Responder ao Webhook.
+4. O app mostra o texto formatado, com botão de copiar.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/5b53c259-a9b3-40c6-ab50-d85555d78a89).
+**Entrada:** `tema` (produto e, se informado, o preço), `formato` (Legenda ou Roteiro de Reels) e `perfil` (`nicho`, `publico`, `tom`, `objetivo`).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+**Saída:** campo `output`, em Markdown.
 
-## Development
+## Instrução do agente (system message)
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+> Você cria conteúdo de Instagram para afiliados e pequenos negócios. Responda em português do Brasil, respeitando o tema, o nicho, o público, o tom de voz e o objetivo recebidos. Se o formato for Legenda, entregue um gancho, o texto, uma chamada para ação e de 5 a 8 hashtags. Se for Roteiro de Reels, entregue um gancho, três cenas com texto e direção visual, legenda, chamada para ação e hashtags. Não invente preços, descontos nem características de produtos. Não cite anos nem datas.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+**Limite conhecido:** a IA ainda pode inventar detalhes do produto. Revise o texto antes de publicar.
+
+## Custo por uso e preço
+
+- **Hoje:** R$ 0, com o nível gratuito do Gemini e o período de teste do n8n Cloud.
+- **Gemini 3 Flash Preview, plano pago (estimativa):** US$ 0,50 por 1 milhão de tokens de entrada e US$ 3,00 por 1 milhão de saída. Com cerca de 500 tokens de entrada e 800 de saída, fica perto de US$ 0,003 por uso.
+- **n8n Cloud Starter:** a partir de 20 euros por mês (cobrança anual) para 2.500 execuções, cerca de 0,008 euro por uso se o limite for todo usado.
+- **Preço ao usuário:** gratuito nesta fase de teste.
+
+Valores consultados em dezembro de 2026 e sujeitos a mudança.
+
+## Configuração
+
+Cadastre dois segredos no projeto (os valores não ficam no repositório):
+
+- `N8N_WEBHOOK_URL`: endereço de produção do Webhook.
+- `N8N_API_KEY`: chave usada no cabeçalho `X-API-KEY`.
+
+Feito com [Lovable](https://lovable.dev) e [n8n](https://n8n.io).
