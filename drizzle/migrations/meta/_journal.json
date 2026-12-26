@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798290969269,
+      "tag": "0000_create_business_mvp_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798291034685,
+      "tag": "0001_bootstrap_admin_role",
+      "breakpoints": true
+    }
+  ]
+}

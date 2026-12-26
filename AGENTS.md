@@ -30,4 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
-- Keep this app as a single TanStack Start page with browser-local form persistence; generate content through a server function calling the owner’s n8n webhook, whose address and key come from the server-only N8N_WEBHOOK_URL and N8N_API_KEY secrets and are never written into project files, because the owner replaced static samples with this integration.
+- Keep the public generator on the TanStack Start landing page with browser-local form persistence; generate content through a server function calling the owner’s n8n webhook, whose address and key come from the server-only N8N_WEBHOOK_URL and N8N_API_KEY secrets and are never written into project files, because the owner replaced static samples with this integration.
+- Use Lovable Cloud for leads, clients, deliveries, reminders and admin roles; the public may insert leads only, while every admin read or write requires a signed-in user with the admin role, because these are private business records.
+- Keep /admin behind the Cloud auth gate and enforce the admin role again in every server function; do not add user profiles, because the owner wants only the administrator login.

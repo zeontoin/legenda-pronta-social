@@ -1,4 +1,6 @@
 # Tarefas abertas
 
-- Validar uma resposta real com `output` do n8n após o proprietário corrigir a autenticação do webhook e o segredo `N8N_API_KEY`. A chamada real retornou HTTP 401; carregamento, Markdown, erros, nova tentativa e cópia passaram nos testes.
-- Salvar o endereço do webhook no segredo `N8N_WEBHOOK_URL`; o código lê esse segredo no servidor e não guarda o endereço em arquivo nenhum.
+- Criar o primeiro acesso ao painel /admin para o e-mail informado e concluir a atribuição do papel de administrador.
+- Informar o número real do WhatsApp na constante única; o valor provisório fica vazio e o botão permanece indisponível até essa configuração.
+- Validar uma resposta real com `output` do n8n após o proprietário corrigir o fluxo e os segredos; a última chamada real retornou HTTP 404.
+- Validar o cadastro de um lead de teste, a conversão em cliente e as regras de acesso no Lovable Cloud.
