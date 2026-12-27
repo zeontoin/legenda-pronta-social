@@ -23,15 +23,17 @@ export async function saveLead(input: LeadInput): Promise<LeadResult> {
     },
   });
 
-  const { data, error } = await supabase.from("leads").insert({
+  const id = crypto.randomUUID();
+  const { error } = await supabase.from("leads").insert({
+    id,
     nome: input.nome,
     whatsapp: input.whatsapp,
     nome_loja: input.nomeLoja,
     o_que_vende: input.oQueVende,
     posts_por_semana: input.postsPorSemana,
-  }).select("id").single();
+  });
 
-  if (error || !data) return { ok: false, error: "Não foi possível salvar seu cadastro. Confira os dados e tente novamente." };
+  if (error) return { ok: false, error: "Não foi possível salvar seu cadastro. Confira os dados e tente novamente." };
 
   if (!input.trap) {
     await notifyOwner(
@@ -45,12 +47,12 @@ export async function saveLead(input: LeadInput): Promise<LeadResult> {
           `Loja: ${input.nomeLoja}`,
           `O que vende: ${input.oQueVende}`,
           `Posts por semana: ${input.postsPorSemana}`,
-          `ID do lead: ${data.id}`,
+          `ID do lead: ${id}`,
         ].join("\n"),
       },
-      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `lead-${data.id}` },
+      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `lead-${id}` },
     );
   }
 
-  return { ok: true, id: data.id };
+  return { ok: true, id };
 }
