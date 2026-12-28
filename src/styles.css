@@ -282,3 +282,58 @@ h2 { font-size: 21px; font-weight: 700; letter-spacing: -.6px; margin-top: 3px; 
 .markdown-content th, .markdown-content td { border: 1px solid var(--border); padding: 8px 12px; }
 .markdown-content hr { border-top: 1px solid var(--border); margin: 20px 0; }
 .generation-error p { margin: 12px 0; color: var(--destructive); font-size: 13px; }
+
+.intro-cta { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; font-size: 13px; font-weight: 650; color: var(--primary); }
+.business-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; align-items: start; padding: 42px 0 55px; border-top: 1px solid var(--border); }
+.business-pitch { padding-top: 22px; }
+.business-pitch h2 { font-size: 33px; line-height: 1.25; margin: 20px 0; letter-spacing: -1px; }
+.business-pitch > p { font-size: 14px; line-height: 1.85; color: var(--muted-foreground); }
+.business-pitch ul { display: grid; gap: 18px; margin: 28px 0; font-size: 13px; }
+.business-pitch li { display: flex; gap: 10px; align-items: center; }
+.business-pitch li svg { color: var(--primary); flex-shrink: 0; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.consent-label { display: flex; align-items: flex-start; gap: 10px; font-size: 11px; line-height: 1.65; color: var(--muted-foreground); cursor: pointer; }
+.consent-label button { margin-top: 2px; flex-shrink: 0; }
+.lead-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lead-success { padding: 25px 0; font-size: 14px; line-height: 1.8; }
+.lead-success > svg { color: var(--primary); margin-bottom: 14px; }
+.lead-success h3 { font-size: 21px; margin-bottom: 10px; font-weight: 700; }
+.form-error { color: var(--destructive); font-size: 12px; margin-top: 14px; }
+.auth-shell { display: grid; min-height: 100vh; place-content: center; padding: 30px 20px; }
+.auth-card { width: min(440px, calc(100vw - 40px)); }
+.auth-card h1 { font-size: 30px; letter-spacing: -1px; }
+.auth-card > a { font-size: 13px; display: inline-block; margin-top: 20px; }
+.auth-secondary { margin-top: 18px; }
+.admin-main { padding-bottom: 55px; max-width: 1150px; }
+.admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.admin-heading h1 { font-size: 34px; }
+.admin-heading p { font-size: 14px; color: var(--muted-foreground); }
+.admin-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 30px 0 24px; }
+.admin-tabs a { display: flex; gap: 9px; align-items: center; padding: 12px 18px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; background: var(--card); }
+.admin-tabs a.active { color: var(--primary); border-color: var(--primary); background: var(--accent); }
+.admin-list .card-description { margin: 8px 0 0; }
+.admin-records { margin-top: 24px; display: grid; gap: 12px; }
+.admin-record { border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; }
+.admin-record h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.admin-record p { font-size: 13px; line-height: 1.6; margin-bottom: 5px; overflow-wrap: anywhere; }
+.admin-record span, .admin-record .consent-date { font-size: 11px; color: var(--muted-foreground); }
+.admin-actions { display: grid; align-content: center; gap: 8px; }
+.pagination { display: flex; align-items: center; gap: 14px; justify-content: center; margin-top: 24px; font-size: 12px; }
+.copy-button:disabled { opacity: .5; cursor: not-allowed; }
+.admin-empty { text-align: center; padding: 50px 10px 30px; }
+.admin-empty h3 { font-weight: 650; }
+.admin-empty p { font-size: 13px; color: var(--muted-foreground); margin-top: 12px; }
+.admin-editor { margin-top: 24px; }
+.admin-editor form { margin-top: 25px; }
+.admin-editor .pagination { margin: 0 0 24px; }
+@media (max-width: 700px) {
+  .business-section { grid-template-columns: 1fr; gap: 25px; }
+  .lead-grid { grid-template-columns: 1fr; gap: 0; }
+  .admin-heading { align-items: flex-start; flex-direction: column; }
+  .admin-heading h1 { font-size: 29px; }
+  .admin-record { grid-template-columns: minmax(0,1fr); }
+  .admin-actions { display: flex; flex-wrap: wrap; }
+  .admin-tabs { gap: 8px; }
+  .admin-tabs a { flex: 1 0 40%; padding: 12px; }
+  .pagination { flex-wrap: wrap; }
+}

@@ -1,7 +1,6 @@
 import { z } from "zod";
 
-// Valor provisório: informe o número real, somente com DDD e país, antes de publicar.
-export const BUSINESS_WHATSAPP_NUMBER = "";
+export const BUSINESS_TELEGRAM_URL = "https://t.me/zedafaculdade";
 
 export const leadSchema = z.object({
   nome: z.string().trim().min(2, "Informe seu nome.").max(120),
@@ -25,17 +24,3 @@ export const defaultLeadValues: LeadFormValues = {
   consentimento: false,
 };
 
-export function buildWhatsAppUrl(values: LeadFormValues): string | null {
-  const number = BUSINESS_WHATSAPP_NUMBER.replace(/\D/g, "");
-  if (!number) return null;
-  const message = [
-    "Olá! Quero usar o Legenda Pronta no meu negócio.",
-    "",
-    `Nome: ${values.nome}`,
-    `WhatsApp: ${values.whatsapp}`,
-    `Nome da loja: ${values.nomeLoja}`,
-    `O que vende: ${values.oQueVende}`,
-    `Posts por semana: ${values.postsPorSemana}`,
-  ].join("\n");
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-}

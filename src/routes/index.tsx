@@ -10,11 +10,12 @@ import { ArrowRight, Check, CheckCheck, Copy, FileText, Heart, Lightbulb, LockKe
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { defaultFields, restoreFields, type Fields } from "@/lib/content";
+import { LeadForm } from "@/components/lead-form";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Legenda Pronta — Sua próxima ideia começa aqui" },
-    { name: "description", content: "Prepare sua loja e seu próximo post em um só lugar. Gere conteúdo personalizado para sua loja com seu fluxo do n8n." },
+    { name: "description", content: "Legendas e roteiros para pequenos vendedores e afiliados que não sabem o que escrever para divulgar seus produtos." },
     { property: "og:title", content: "Legenda Pronta" },
     { property: "og:description", content: "Menos tempo pensando. Mais tempo criando." },
     { property: "og:type", content: "website" },
@@ -71,7 +72,8 @@ function Index() {
     <main className="main-container">
       <section className="intro"><div className="eyebrow"><Sparkles size={14} /> UM EMPURRÃOZINHO PARA SUA CRIATIVIDADE</div>
         <h1>Seu próximo post.<br /><span className="text-primary">Pronto para acontecer.</span></h1>
-        <p>Conte um pouco sobre sua loja e o que você quer divulgar.<br className="desktop-break" /> A gente dá o primeiro passo. Você coloca a sua personalidade.</p>
+        <p>Para pequenos vendedores e afiliados que sabem o que vender,<br className="desktop-break" /> mas não sabem o que escrever. Transforme seu produto em uma legenda ou roteiro de Reels.</p>
+        <a href="#quero-usar" className="intro-cta">Quero usar no meu negócio <ArrowRight size={16} /></a>
       </section>
       <form onSubmit={event => { event.preventDefault(); submit(); }}>
         <div className="workspace">
@@ -106,6 +108,7 @@ function Index() {
         {copyError && <p className="copy-feedback" role="alert">Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.</p>}
       </section> : <div className="empty-result"><span className="empty-icon"><Sparkles size={23} /></span><div><h3>Um espaço para a sua próxima boa ideia.</h3><p>Preencha os campos e clique em “Gerar conteúdo” para criar seu post.</p></div><span className="empty-decoration"><Sparkles size={33} strokeWidth={1} /></span></div>}
       <div className="privacy-note"><LockKeyhole size={13} />Preferências salvas neste navegador. Ao gerar, o tema e o perfil são enviados ao seu n8n.</div>
+      <LeadForm />
     </main>
     <footer className="site-footer"><span>Feito para quem faz o próprio negócio acontecer.</span><span>Legenda Pronta <span className="footer-spark">✦</span> Menos bloqueio, mais conteúdo.</span></footer>
   </div>;
