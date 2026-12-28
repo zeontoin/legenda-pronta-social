@@ -1,6 +1,4 @@
 # Tarefas abertas
 
-- Criar o primeiro acesso ao painel /admin para o e-mail informado e concluir a atribuição do papel de administrador.
-- Concluir a proposta e o formulário na página inicial com contato pelo Telegram após o envio.
-- Validar uma resposta real com `output` do n8n após o proprietário corrigir o fluxo e os segredos; a última chamada real retornou HTTP 404.
-- Validar o cadastro de um lead de teste, a conversão em cliente e as regras de acesso no Lovable Cloud.
+- Criar a conta de joseantonio802012@gmail.com em More → Users → Add user → Create new user. O papel de administrador será atribuído automaticamente; não há cadastro público.
+- Validar com essa conta a edição de leads, clientes, entregas e lembretes e a conversão de lead em cliente. O teste autenticado aguarda a criação da conta; a proteção sem login e as permissões públicas já foram verificadas.
