@@ -31,6 +31,7 @@ export async function saveLead(input: LeadInput): Promise<LeadResult> {
     nome_loja: input.nomeLoja,
     o_que_vende: input.oQueVende,
     posts_por_semana: input.postsPorSemana,
+    consentimento: input.consentimento,
   });
 
   if (error) return { ok: false, error: "Não foi possível salvar seu cadastro. Confira os dados e tente novamente." };

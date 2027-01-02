@@ -106,6 +106,7 @@ export type Database = {
       }
       leads: {
         Row: {
+          consentimento: boolean
           consentimento_em: string
           created_at: string
           id: string
@@ -118,6 +119,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          consentimento?: boolean
           consentimento_em?: string
           created_at?: string
           id?: string
@@ -129,6 +131,7 @@ export type Database = {
           whatsapp: string
         }
         Update: {
+          consentimento?: boolean
           consentimento_em?: string
           created_at?: string
           id?: string
