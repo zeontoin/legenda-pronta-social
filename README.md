@@ -2,7 +2,7 @@
 
 Aplicativo que cria legendas e roteiros de Reels para Instagram. Feito para afiliados e pequenos negócios que precisam divulgar produtos e têm pouco tempo para escrever.
 
-**Aplicativo publicado:** https://legenda-pronta-social.lovable.app (o formulário e o painel descritos abaixo ainda estão na prévia, aguardando publicação)
+**Aplicativo publicado:** https://legenda-pronta-social.lovable.app
 
 ## A dor
 
@@ -122,7 +122,7 @@ Cada geração é gravada em uma planilha do Google Sheets (nó "Adicionar linha
 
 > Continue de onde parou, gastando o mínimo de créditos: 1) coloque na página inicial a explicação da proposta e o formulário "Quero usar no meu negócio" salvando os leads; 2) termine o painel /admin protegido por login; 3) MUDANÇA: não use WhatsApp no botão de contato. Depois do envio, mostre o botão "Chamar no Telegram" abrindo https://t.me/zedafaculdade. Mantenha o envio para o n8n funcionando. Não publique.
 
-**2. Segurança (enviada, ainda não concluída por falta de créditos)**
+**2. Segurança**
 
 > Gaste o mínimo de créditos. Corrija somente o aviso de segurança "Anyone can add any record to leads": o formulário público continua salvando leads, mas a regra de inserção deve exigir os campos obrigatórios preenchidos, com limite de tamanho, e o consentimento marcado. O público continua sem poder ler, editar ou apagar. Não mude mais nada. Não publique.
 
@@ -132,7 +132,7 @@ Em 28/12/2026, na prévia: login do administrador, envio de um cadastro fictíci
 
 ## Segurança
 
-A verificação do Lovable em 28/12/2026 apontou três avisos, a corrigir antes da publicação:
+A verificação do Lovable em 28/12/2026 apontou três avisos. Os três foram corrigidos até 2 de janeiro de 2027, antes da publicação:
 
 - inserção de leads sem validação do conteúdo;
 - data de consentimento que pode ser falsificada;
