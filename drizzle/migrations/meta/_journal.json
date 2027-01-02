@@ -36,6 +36,13 @@
       "when": 1798912111543,
       "tag": "0004_require_valid_public_leads_and_consent",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798912390612,
+      "tag": "0005_protect_role_lookup_and_consent_timestamp",
+      "breakpoints": true
     }
   ]
 }
